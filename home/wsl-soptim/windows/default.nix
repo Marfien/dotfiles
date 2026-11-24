@@ -9,7 +9,6 @@ in
       "DEVCOM.JetBrainsMonoNerdFont"
       "Spotify.Spotify"
       "Microsoft.PowerToys"
-      "Discord.Discord"
       "Anki.Anki"
       "AutoHotkey.AutoHotkey"
       "ahrm.sioyek"
