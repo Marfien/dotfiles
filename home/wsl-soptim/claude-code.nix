@@ -95,7 +95,6 @@ in
             "~/workspace"
             "/tmp/claude"
           ];
-          denyWrite = [ "~" ];
           denyRead = [ "~" ];
           allowRead = [
             "~/workspace"
@@ -103,6 +102,7 @@ in
             "/usr"
             "/opt"
             "~/go"
+            "~/.config/git"
           ];
         };
       };
