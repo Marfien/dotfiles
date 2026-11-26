@@ -5,7 +5,7 @@ in
 {
   imports = [
     ./shell.nix
-    ./claude-code.nix
+    ./claude
     ./go.nix
     ./neovim.nix
     ./windows

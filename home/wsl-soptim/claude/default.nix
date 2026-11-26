@@ -39,6 +39,7 @@ let
   };
 in
 {
+  home.file.".claude/CLAUDE.md".source = ./CLAUDE.md;
   home.packages = with pkgs; [
     bubblewrap
     socat
@@ -68,8 +69,8 @@ in
         "Edit(**/.claude/settings.local.json)"
         "Edit(~/.claude/claude_desktop_config.json)"
       ];
-      model = "opus";
-      effortLevel = "high";
+      model = "sonnet";
+      effortLevel = "medium";
       enabledPlugins = {
         "academic-research-skills@academic-research-skills" = true;
         "mcp-perplexity@soptim-ds" = true;
