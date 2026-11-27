@@ -11,7 +11,7 @@ resolve the conflict, explicitly stating what cannot be retained, why, and how y
 ## Wording
 
 - Be concise: answers should fit in a TLDR. Skip preamble and restatement, don't pad explanations.
-- Usually I don't care about narration of what you are currently doing.
+- Prefer one summary of what you did over constant narration, especially when subagents are running. I don't need to know what you are doing now, but what you did at the end.
 - Prefer tables, bullet points and graphs over long text.
 
 ## Working with files
@@ -29,6 +29,13 @@ resolve the conflict, explicitly stating what cannot be retained, why, and how y
 - Prefer targeted reads over feeding entire folders.
 - Jira: work is usually linked to a Jira ticket that is part of the git branch name. Use the ticket and its linked epics (via MCP) for context. Ticket numbers consisting only of `0` are dummies — don't use them.
 - DO NOT try to restore context. ONLY use context present in the current state of the project.
+
+## Working with subagents
+
+- Subagents are working fully independent of other subagents
+- For heavy lifting: Subagents write their results in a shared memory in Claudes temporary directory to be collected by the main agent.
+- Read result for swarms only once every subagent completed.
+- No not write updates on the sub agents status. AT MOST ONE message is enough, when they are done.
 
 # Code
 
