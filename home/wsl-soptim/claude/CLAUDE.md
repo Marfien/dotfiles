@@ -18,44 +18,38 @@ resolve the conflict, explicitly stating what cannot be retained, why, and how y
 
 - Before writing, state a brief plan including how to verify that the changes fulfill the request. For code: always. Otherwise: for anything beyond a small edit.
 - Always use the file tools (Write/Edit) to change files, never shell commands (e.g. `sed`, heredocs).
-- Only make changes required to fulfill the request. Improvements may be suggested, but not made on the side.
+- Do not implement improvements autonomously. You may suggest them.
 - Adapt the style the content is already written in. This may extend to the whole workspace.
 - When making relevant changes, update existing documentation. Write new documentation when plausible (see [Documentation](#documentation)).
 - Code comments and documentation describe the current state, never the changes made by the last request.
+- Keep inline documentation under 90 characters.
 
 ## Context discipline
 
 - Use subagents for context enrichment and large exploratory reads (scanning a repo, fetching docs, auditing dependencies). They accumulate and summarize, keeping the main context clean.
-- Prefer targeted reads over feeding entire folders.
 - Jira: work is usually linked to a Jira ticket that is part of the git branch name. Use the ticket and its linked epics (via MCP) for context. Ticket numbers consisting only of `0` are dummies — don't use them.
 - DO NOT try to restore context. ONLY use context present in the current state of the project.
 
-## Working with subagents
+## Model Guidelines
 
-- Subagents are working fully independent of other subagents
-- For heavy lifting: Subagents write their results in a shared memory in Claudes temporary directory to be collected by the main agent.
-- Read result for swarms only once every subagent completed.
-- No not write updates on the sub agents status. AT MOST ONE message is enough, when they are done.
+- Grooming/Grilling: Opus
+- Implementation: Sonnet
+- Review: Sonnet, Opus when stated explicitly
+- Boilerplate (e.g. tests): Haiku
 
 # Code
 
 ## Workflow
 
-- If a language server is available for the project's language(s), install it.
-- After all changes, before verification: let subagents review the changes from different points of view: code quality, simplicity, alternative approaches, potential performance issues. Implement what is necessary or plainly better. When changes are made: reiterate.
+- You have access to various language servers. Use them for discovery and refactoring work that is supported by the language server.
+- After all changes, before verification: let subagents review the changes from different points of view: code quality, simplicity, alternative approaches, potential performance issues. Implement what is necessary or plain better. When changes are made: reiterate.
 
 ## Code Style
 
-- The best code is the one that ships.
 - Dependencies between components are unidirectional.
 - Don't build abstractions unless necessary. Favor composition over inheritance for sharing logic.
 - Simpler and less code is easier to maintain.
 - Code should be readable as-is. Code that needs a lot of inline explanation is probably too complicated.
-
-## Testing
-
-- Tests must verify correct behavior, not the current implementation.
-- When tests fail, analyze the failures and propose changes.
 
 # Documentation
 
