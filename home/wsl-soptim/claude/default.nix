@@ -47,6 +47,50 @@ in
   programs.claude-code = {
     enable = true;
     configDir = "${config.home.homeDirectory}/.claude";
+    # Referenced by store path: available to claude only, not on any PATH
+    lspServers = {
+      gopls = {
+        command = "${pkgs.gopls}/bin/gopls";
+        extensionToLanguage.".go" = "go";
+      };
+      jdtls = {
+        command = "${pkgs.jdt-language-server}/bin/jdtls";
+        extensionToLanguage.".java" = "java";
+      };
+      vtsls = {
+        command = "${pkgs.vtsls}/bin/vtsls";
+        args = [ "--stdio" ];
+        extensionToLanguage = {
+          ".ts" = "typescript";
+          ".tsx" = "typescriptreact";
+          ".js" = "javascript";
+          ".jsx" = "javascriptreact";
+          ".mjs" = "javascript";
+          ".cjs" = "javascript";
+        };
+      };
+      lua-language-server = {
+        command = "${pkgs.lua-language-server}/bin/lua-language-server";
+        extensionToLanguage.".lua" = "lua";
+      };
+      tofu-ls = {
+        command = "${pkgs.tofu-ls}/bin/tofu-ls";
+        args = [ "serve" ];
+        extensionToLanguage = {
+          ".tf" = "terraform";
+          ".tfvars" = "terraform-vars";
+          ".tofu" = "opentofu";
+        };
+      };
+      nixd = {
+        command = "${pkgs.nixd}/bin/nixd";
+        extensionToLanguage.".nix" = "nix";
+      };
+      gitlab-ci-ls = {
+        command = "${pkgs.gitlab-ci-ls}/bin/gitlab-ci-ls";
+        extensionToLanguage.".gitlab-ci.yml" = "yaml.gitlab";
+      };
+    };
     settings = {
       inherit apiKeyHelper;
       env = {
@@ -74,7 +118,6 @@ in
       enabledPlugins = {
         "academic-research-skills@academic-research-skills" = true;
         "mcp-perplexity@soptim-ds" = true;
-        "gopls-lsp@claude-plugins-official" = true;
         "mattpocock-skills@claude-plugins-official" = true;
       };
       extraKnownMarketplaces = {
