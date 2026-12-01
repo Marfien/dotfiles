@@ -116,9 +116,8 @@ in
       model = "sonnet";
       effortLevel = "medium";
       enabledPlugins = {
-        "academic-research-skills@academic-research-skills" = true;
-        "mcp-perplexity@soptim-ds" = true;
         "mattpocock-skills@claude-plugins-official" = true;
+        "team-atlas-skills@team-atlas-skills-marketplace" = true;
       };
       extraKnownMarketplaces = {
         academic-research-skills.source = {
@@ -128,6 +127,12 @@ in
         soptim-ds.source = {
           source = "git";
           url = "git@git-ac.soptim.net:ai-tech-public/marketplace.git";
+        };
+        team-atlas-skills-marketplace = {
+          source = {
+            source = "git";
+            url = "git@git-ac.soptim.net:DS/atlas/team-atlas-skills-marketplace.git";
+          };
         };
       };
       sandbox = {
