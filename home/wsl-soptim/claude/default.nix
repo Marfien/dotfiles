@@ -23,12 +23,6 @@ let
         \$notification.Dispose()
         " >/dev/null 2>&1 &)
       '';
-  apiKeyHelper =
-    pkgs.writeShellScript "claude-api-key"
-      # bash
-      ''
-        cat "${config.xdg.configHome}/claude/api-key"
-      '';
   mkNotifyHook = msg: {
     hooks = [
       {
@@ -92,17 +86,11 @@ in
       };
     };
     settings = {
-      inherit apiKeyHelper;
       env = {
-        ANTHROPIC_BASE_URL = "https://llm-bedrock-proxy.soptim.net";
-        ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-5-5";
-        ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-5-5";
-        ANTHROPIC_DEFAULT_HAIKU_MODEL = "claude-haiku-5-5";
-        CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = "1";
-        DISABLE_INSTALL_GITHUB_APP_COMMAND = "1";
-        DISABLE_LOGIN_COMMAND = "1";
+        CLAUDE_CODE_ENABLE_TELEMETRY = "0";
         CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = "1";
         CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
+        ENABLE_TOOL_SEARCH = "1";
         DISABLE_AUTOUPDATER = "1";
       };
       permissions.deny = [
