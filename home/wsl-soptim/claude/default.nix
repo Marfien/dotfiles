@@ -145,6 +145,7 @@ in
       };
       tui = "fullscreen";
       theme = "auto";
+      editorMode = "vim";
       hooks = {
         Notification = [ (mkNotifyHook "Waiting for input...") ];
         Stop = [ (mkNotifyHook "Task completed") ];
