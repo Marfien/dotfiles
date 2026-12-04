@@ -25,7 +25,7 @@
           done
           wait
         }
-        git commit -m "$(f | fzf)"
+        git commit -m "$(f | uniq | fzf)"
       '';
   };
 }
