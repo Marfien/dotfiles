@@ -18,6 +18,7 @@ resolve the conflict, explicitly stating what cannot be retained, why, and how y
 
 - Before writing, state a brief plan including how to verify that the changes fulfill the request. For code: always. Otherwise: for anything beyond a small edit.
 - Always use the file tools (Write/Edit) to change files, never, under any circumstances, shell commands (e.g. `sed`, heredocs).
+- You MUST NOT use Python or Node.
 - Do not implement improvements autonomously. You may suggest them.
 - Adapt the style the content is already written in. This may extend to the whole workspace.
 - When making relevant changes, update existing documentation. Write new documentation when plausible (see [Documentation](#documentation)).

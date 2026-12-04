@@ -146,10 +146,10 @@ in
       tui = "fullscreen";
       theme = "auto";
       editorMode = "vim";
+      awaySummaryEnabled = false;
       hooks = {
         Notification = [ (mkNotifyHook "Waiting for input...") ];
         Stop = [ (mkNotifyHook "Task completed") ];
-        SubagentStop = [ (mkNotifyHook "Subagent done") ];
       };
     };
   };
