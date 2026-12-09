@@ -49,6 +49,7 @@ in
       };
       jdtls = {
         command = "${pkgs.jdt-language-server}/bin/jdtls";
+        args = [ "--jvm-arg=-javaagent:${pkgs.lombok}/share/java/lombok.jar" ];
         extensionToLanguage.".java" = "java";
       };
       vtsls = {
