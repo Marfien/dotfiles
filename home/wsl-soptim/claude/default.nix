@@ -23,6 +23,26 @@ let
         \$notification.Dispose()
         " >/dev/null 2>&1 &)
       '';
+  # Denies shell writes (redirects, heredocs, tee, sed -i, truncate, dd of=)
+  blockShellWrites =
+    pkgs.writeShellScript "block-shell-writes"
+      # bash
+      ''
+        cmd=$(${pkgs.jq}/bin/jq -r '.tool_input.command // empty')
+        # Harmless redirects: fd duplication, /dev/null and $TMPDIR targets
+        stripped=$(printf '%s' "$cmd" | ${pkgs.gnused}/bin/sed -E \
+          -e 's/[0-9]*>&[0-9-]+//g' \
+          -e 's/[0-9&]*>>?[[:space:]]*(\/dev\/null|"?\$\{?TMPDIR\}?"?)//g')
+        sep='(^|[[:space:];&|])'
+        pattern=">|(^|[^<])<<-?[[:space:]]*[^<[:space:]]"
+        pattern="$pattern|''${sep}(tee|truncate)([[:space:]]|$)"
+        pattern="$pattern|''${sep}sed[[:space:]]+(.*[[:space:]])?(-[a-zA-Z]*i|--in-place)"
+        pattern="$pattern|''${sep}dd[[:space:]].*of="
+        if printf '%s' "$stripped" | ${pkgs.gnugrep}/bin/grep -Eq "$pattern"; then
+          echo "Write operations via shell are forbidden. Use the Write/Edit tools." >&2
+          exit 2
+        fi
+      '';
   mkNotifyHook = msg: {
     hooks = [
       {
@@ -143,6 +163,17 @@ in
       editorMode = "vim";
       awaySummaryEnabled = false;
       hooks = {
+        PreToolUse = [
+          {
+            matcher = "Bash";
+            hooks = [
+              {
+                type = "command";
+                command = "${blockShellWrites}";
+              }
+            ];
+          }
+        ];
         Notification = [ (mkNotifyHook "Waiting for input...") ];
         Stop = [ (mkNotifyHook "Task completed") ];
       };
