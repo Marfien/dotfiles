@@ -110,7 +110,6 @@ in
       env = {
         CLAUDE_CODE_ENABLE_TELEMETRY = "0";
         CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = "1";
-        CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
         ENABLE_TOOL_SEARCH = "1";
         DISABLE_AUTOUPDATER = "1";
       };
@@ -126,16 +125,16 @@ in
       effortLevel = "medium";
       enabledPlugins = {
         "mattpocock-skills@claude-plugins-official" = true;
-        "atlas@soptim-skills" = true;
+        "atlas@soptim-plugins" = true;
       };
       extraKnownMarketplaces = {
         academic-research-skills.source = {
           source = "github";
           repo = "Imbad0202/academic-research-skills";
         };
-        soptim-skills.source = {
+        soptim-plugins.source = {
           source = "git";
-          url = "git@git-ac.soptim.net:ai-tech-public/marketplace.git";
+          url = "git@git-ac.soptim.net:ai-tech-public/public-marketplace.git";
         };
       };
       sandbox = {
