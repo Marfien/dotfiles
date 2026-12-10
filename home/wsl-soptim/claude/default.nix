@@ -40,6 +40,9 @@ let
         pattern="$pattern|''${sep}dd[[:space:]].*of="
         if printf '%s' "$stripped" | ${pkgs.gnugrep}/bin/grep -Eq "$pattern"; then
           echo "Write operations via shell are forbidden. Use the Write/Edit tools." >&2
+          if printf '%s' "$cmd" | ${pkgs.gnugrep}/bin/grep -Eq "''${sep}git[[:space:]]+commit([[:space:]]|$)"; then
+            echo "Hint: write the commit message to a temp file in \$TMPDIR with Write, then run git commit -F <file>." >&2
+          fi
           exit 2
         fi
       '';
