@@ -36,7 +36,7 @@ let
         sep='(^|[[:space:];&|])'
         pattern=">|(^|[^<])<<-?[[:space:]]*[^<[:space:]]"
         pattern="$pattern|''${sep}(tee|truncate)([[:space:]]|$)"
-        pattern="$pattern|''${sep}sed[[:space:]]+(.*[[:space:]])?(-[a-zA-Z]*i|--in-place)"
+        pattern="$pattern|''${sep}sed[[:space:]]+([^;&|]*[[:space:]])?(-[a-zA-Z]*i|--in-place)"
         pattern="$pattern|''${sep}dd[[:space:]].*of="
         if printf '%s' "$stripped" | ${pkgs.gnugrep}/bin/grep -Eq "$pattern"; then
           echo "Write operations via shell are forbidden. Use the Write/Edit tools." >&2
