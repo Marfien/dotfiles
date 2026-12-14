@@ -34,7 +34,8 @@ Nix flake-based system and home configuration for macOS (nix-darwin) and NixOS (
     │   ├── sdk.nix        # JDK, .NET, Maven, Gradle, Go
     │   └── devops.nix     # kubectl, fluxcd, opentofu, docker-client
     ├── mac/               # macOS-specific: Zen browser, Neovim theme sync, shell extras
-    └── wsl-soptim/        # WSL-specific: SSH, Go, Claude Code, shell extras
+    └── wsl-soptim/        # WSL-specific: SSH, Go, Gradle, Claude Code, shell extras
+        ├── gradle.nix     # Gradle truststore with the SOPTIM CA certs
         ├── term.nix       # Syncs WezTerm config to the Windows host
         ├── neovim.nix     # Neovim light/dark theme follows Windows
         └── windows/       # winget packages, AutoHotkey, Windows Terminal, .wslconfig

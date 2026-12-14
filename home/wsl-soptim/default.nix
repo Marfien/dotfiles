@@ -7,6 +7,7 @@ in
     ./shell.nix
     ./claude
     ./go.nix
+    ./gradle.nix
     ./neovim.nix
     ./windows
     ./ssh.nix
