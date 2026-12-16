@@ -24,6 +24,7 @@ in
     packages = with pkgs; [
       awscli2
       xclip
+      glab
     ];
   };
 }
