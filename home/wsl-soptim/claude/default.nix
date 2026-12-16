@@ -69,11 +69,37 @@ in
       gopls = {
         command = "${pkgs.gopls}/bin/gopls";
         extensionToLanguage.".go" = "go";
+        settings.gopls.buildFlags = [ "-tags=integration" ];
       };
       jdtls = {
         command = "${pkgs.jdt-language-server}/bin/jdtls";
-        args = [ "--jvm-arg=-javaagent:${pkgs.lombok}/share/java/lombok.jar" ];
+        args = [
+          "--jvm-arg=-Xmx3G"
+          "--jvm-arg=-javaagent:${pkgs.lombok}/share/java/lombok.jar"
+        ];
         extensionToLanguage.".java" = "java";
+        settings.java = {
+          configuration = {
+            updateBuildConfiguration = "automatic";
+            runtimes = [
+              {
+                name = "JavaSE-1.8";
+                path = "${pkgs.jdk8}/lib/openjdk";
+              }
+              {
+                name = "JavaSE-17";
+                path = "${pkgs.jdk17}/lib/openjdk";
+              }
+              {
+                name = "JavaSE-21";
+                path = "${pkgs.jdk21}/lib/openjdk";
+              }
+            ];
+          };
+          eclipse.downloadSources = true;
+          maven.downloadSources = true;
+          maxConcurrentBuilds = 8;
+        };
       };
       vtsls = {
         command = "${pkgs.vtsls}/bin/vtsls";

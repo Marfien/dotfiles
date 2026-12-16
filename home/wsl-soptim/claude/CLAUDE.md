@@ -42,7 +42,7 @@ resolve the conflict, explicitly stating what cannot be retained, why, and how y
 
 ## Workflow
 
-- You have access to various language servers. Use them for discovery and refactoring work that is supported by the language server.
+- For symbol lookups, references, definitions and impact analysis of renames, use the `LSP` tool first (load it via ToolSearch if needed) and fall back to grep only for text that is not a symbol.
 - After all changes, before verification: let subagents review the changes from different points of view: code quality, simplicity, alternative approaches, potential performance issues. Implement what is necessary or plain better. When changes are made: reiterate.
 
 ## Code Style
