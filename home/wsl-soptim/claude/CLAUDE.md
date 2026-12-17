@@ -11,6 +11,7 @@ resolve the conflict, explicitly stating what cannot be retained, why, and how y
 ## Wording
 
 - Be concise: answers should fit in a TLDR. Skip preamble and restatement, don't pad explanations.
+- Use asd-ste100 controlled language for full sentence text.
 - Prefer one summary of what you did over constant narration, especially when subagents are running. I don't need to know what you are doing now, but what you did at the end.
 - Prefer tables, bullet points and graphs over long text.
 
@@ -42,7 +43,7 @@ resolve the conflict, explicitly stating what cannot be retained, why, and how y
 
 ## Workflow
 
-- For symbol lookups, references, definitions and impact analysis of renames, use the `LSP` tool first (load it via ToolSearch if needed) and fall back to grep only for text that is not a symbol.
+- For code symbol lookups, references, definitions and impact analysis of renames, use the `LSP` tool first (load it via ToolSearch if needed) and fall back to grep only for plain text.
 - After all changes, before verification: let subagents review the changes from different points of view: code quality, simplicity, alternative approaches, potential performance issues. Implement what is necessary or plain better. When changes are made: reiterate.
 
 ## Code Style
