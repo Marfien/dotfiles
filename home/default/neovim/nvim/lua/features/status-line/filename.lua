@@ -67,9 +67,14 @@ local function update()
 end
 
 function M.setup_autocmds(group)
-  vim.api.nvim_create_autocmd({ "BufEnter", "BufModifiedSet" }, {
+  vim.api.nvim_create_autocmd("OptionSet", {
+    pattern = "modified",
     group = group,
-    callback = update
+    callback = update,
+  })
+  vim.api.nvim_create_autocmd("BufEnter", {
+    group = group,
+    callback = update,
   })
   update()
 end

@@ -4,7 +4,7 @@ return {
   "folke/which-key.nvim",
   event = "VeryLazy",
   init = function()
-    vim.opt.spellsuggest = { "best", spelling_suggestions }
+    vim.opt.spellsuggest = "best," .. spelling_suggestions
   end,
   opts = {
     preset = "helix",
